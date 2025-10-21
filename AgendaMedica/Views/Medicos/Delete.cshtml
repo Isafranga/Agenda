@@ -1,0 +1,123 @@
+﻿@model AgendaMedica.Models.Medico
+
+@{
+    ViewData["Title"] = "Deletar Médico";
+}
+
+<div class="delete-container">
+    <div class="delete-card">
+        <h2 class="delete-title">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Confirmar Exclusão
+        </h2>
+        <p class="delete-text">Tem certeza que deseja excluir este médico?</p>
+
+        <div class="info-box">
+            <dl class="row mb-0">
+                <dt class="col-sm-4 fw-bold">Nome:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Nome)</dd>
+
+                <dt class="col-sm-4 fw-bold">CRM:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.CRM)</dd>
+
+                <dt class="col-sm-4 fw-bold">Celular:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Celular)</dd>
+
+                <dt class="col-sm-4 fw-bold">Especialidade:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Especialidade.Nome)</dd>
+            </dl>
+        </div>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="MedicoId" />
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <button type="submit" class="btn btn-danger btn-lg px-4">
+                    Confirmar Exclusão
+                </button>
+                <a asp-action="Index" class="btn btn-outline-light btn-lg px-4">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #6f42c1, #a66dd4);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    .delete-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 90vh;
+    }
+
+    .delete-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 50px;
+        max-width: 600px;
+        text-align: center;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+
+    .delete-title {
+        color: #ff6b6b;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .delete-text {
+        font-size: 1.1rem;
+        color: #f0e6ff;
+        margin-bottom: 30px;
+    }
+
+    .info-box {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 20px;
+        text-align: left;
+        margin-bottom: 25px;
+    }
+
+    .fw-bold {
+        color: #f3e9ff;
+    }
+
+    .btn {
+        border-radius: 40px;
+        font-weight: 600;
+        padding: 12px 28px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    .btn-danger {
+        background-color: #ff4d6d;
+        border: none;
+    }
+
+        .btn-danger:hover {
+            background-color: #ff1e56;
+            box-shadow: 0 8px 24px rgba(255, 77, 109, 0.25);
+        }
+
+    .btn-outline-light {
+        border: 2px solid rgba(255,255,255,0.7);
+        color: #ffffff;
+    }
+
+        .btn-outline-light:hover {
+            background-color: #ffffff;
+            color: #6f42c1;
+        }
+</style>

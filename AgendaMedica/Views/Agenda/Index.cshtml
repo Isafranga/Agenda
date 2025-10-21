@@ -1,0 +1,159 @@
+﻿@model IEnumerable<AgendaMedica.Models.Agenda>
+
+@{
+    ViewData["Title"] = "Agendamentos";
+}
+
+<div class="agendamento-background">
+    <h1 class="agendamento-title">Gerencie seus <span class="highlight">Agendamentos</span></h1>
+    <p class="agendamento-subtitle">
+        Visualize, edite e organize suas consultas de forma moderna e prática.
+    </p>
+
+    <div class="text-center mb-4">
+        <a asp-action="Create" class="btn btn-custom">+ Adicionar Novo Agendamento</a>
+    </div>
+
+    <div class="table-container">
+        <table class="table table-dark table-borderless align-middle mb-0">
+            <thead>
+                <tr class="table-header">
+                    <th>@Html.DisplayNameFor(model => model.Paciente)</th>
+                    <th>@Html.DisplayNameFor(model => model.Medico)</th>
+                    <th>@Html.DisplayNameFor(model => model.DataConsulta)</th>
+                    <th>@Html.DisplayNameFor(model => model.Status)</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@Html.DisplayFor(modelItem => item.Paciente.Nome)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Medico.Nome)</td>
+                        <td>@Html.DisplayFor(modelItem => item.DataConsulta)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@item.AgendaId"
+                               class="btn btn-sm btn-outline-warning me-2">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@item.AgendaId"
+                               class="btn btn-sm btn-outline-danger">Deletar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #6f42c1, #a66dd4);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        color: white;
+    }
+
+    .agendamento-background {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 60px 40px;
+        max-width: 1000px;
+        margin: 100px auto;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        text-align: center;
+    }
+
+    .agendamento-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #fff;
+        text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.4);
+        margin-bottom: 15px;
+    }
+
+    .highlight {
+        color: #e0d4f7;
+    }
+
+    .agendamento-subtitle {
+        font-size: 1.2rem;
+        color: #e0d4f7;
+        margin-bottom: 40px;
+    }
+
+    .btn-custom {
+        background-color: transparent;
+        border: 2px solid #ffffff;
+        color: #ffffff;
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        transition: all 0.4s ease;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-custom:hover {
+            background-color: #ffffff;
+            color: #6f42c1;
+            box-shadow: 0 0 20px #ffffff, 0 0 30px #ffffff;
+        }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+
+        .table thead {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+    .table-header th {
+        color: #fff;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 15px;
+    }
+
+    .table tbody tr {
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+        }
+
+    .table td {
+        padding: 15px;
+        color: #f0f0f0;
+    }
+
+    .btn-outline-warning, .btn-outline-danger {
+        border-radius: 30px;
+        padding: 6px 18px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-warning:hover {
+            background-color: #ffc107;
+            color: #6f42c1;
+        }
+
+        .btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: #fff;
+        }
+</style>

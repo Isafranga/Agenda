@@ -1,0 +1,132 @@
+﻿@model AgendaMedica.Models.Agenda
+
+@{
+    ViewData["Title"] = "Criar Agendamento";
+}
+
+<div class="form-background">
+    <h1 class="form-title">Novo <span class="highlight">Agendamento</span></h1>
+    <p class="form-subtitle">Preencha as informações abaixo para registrar uma nova consulta.</p>
+
+    <form asp-action="Create" method="post" class="form-content">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-group mb-3">
+            <label asp-for="PacienteId" class="form-label">Paciente</label>
+            <select asp-for="PacienteId" class="form-control" asp-items="ViewBag.PacienteId"></select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="MedicoId" class="form-label">Médico</label>
+            <select asp-for="MedicoId" class="form-control" asp-items="ViewBag.MedicoId"></select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="DataConsulta" class="form-label">Data da Consulta</label>
+            <input asp-for="DataConsulta" type="datetime-local" class="form-control" />
+            <span asp-validation-for="DataConsulta" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Status" class="form-label">Status</label>
+            <input asp-for="Status" class="form-control" />
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <div class="d-grid mt-4">
+            <input type="submit" value="Criar Agendamento" class="btn btn-custom" />
+        </div>
+    </form>
+
+    <div class="mt-4 text-center">
+        <a asp-action="Index" class="btn-back">← Voltar para Agenda</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #6f42c1, #a66dd4);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: white;
+    }
+
+    .form-background {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 60px 40px;
+        max-width: 600px;
+        margin: 100px auto;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        text-align: center;
+    }
+
+    .form-title {
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+    .highlight {
+        color: #e0d4f7;
+    }
+
+    .form-subtitle {
+        color: #e0d4f7;
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+    }
+
+    .form-label {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: none;
+        padding: 10px 15px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+
+        .form-control:focus {
+            outline: none;
+            box-shadow: 0 0 10px #ffffff;
+        }
+
+    .btn-custom {
+        background-color: transparent;
+        border: 2px solid #ffffff;
+        color: #ffffff;
+        padding: 12px;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        transition: all 0.4s ease;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+        .btn-custom:hover {
+            background-color: #ffffff;
+            color: #6f42c1;
+            box-shadow: 0 0 20px #ffffff, 0 0 30px #ffffff;
+        }
+
+    .btn-back {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+    }
+
+        .btn-back:hover {
+            color: #d1b3ff;
+        }
+</style>

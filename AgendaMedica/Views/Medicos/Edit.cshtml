@@ -1,0 +1,160 @@
+﻿@model AgendaMedica.Models.Medico
+
+@{
+    ViewData["Title"] = "Editar Médico";
+}
+
+<div class="page-container">
+    <h1 class="page-title">Editar <span class="highlight">Médico</span></h1>
+    <p class="page-subtitle">Atualize as informações do médico abaixo.</p>
+
+    <div class="card-container">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="MedicoId" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-group mb-4">
+                <label asp-for="Nome" class="form-label">Nome do Médico</label>
+                <input asp-for="Nome" class="form-control" placeholder="Ex: Dr. João Silva" />
+                <span asp-validation-for="Nome" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="CRM" class="form-label">CRM</label>
+                <input asp-for="CRM" class="form-control" placeholder="Ex: 123456-SP" />
+                <span asp-validation-for="CRM" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="Celular" class="form-label">Celular</label>
+                <input asp-for="Celular" class="form-control" placeholder="Ex: (11) 98765-4321" />
+                <span asp-validation-for="Celular" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="EspecialidadeId" class="form-label">Especialidade</label>
+                <select asp-for="EspecialidadeId" class="form-control" asp-items="ViewBag.EspecialidadeId"></select>
+                <span asp-validation-for="EspecialidadeId" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <button type="submit" class="btn btn-save">Salvar Alterações</button>
+                <a asp-action="Index" class="btn btn-outline-light btn-lg px-4">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #6f42c1, #a66dd4);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page-container {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 50px;
+        max-width: 700px;
+        margin: 80px auto;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .page-title {
+        font-size: 2.4rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        text-align: center;
+        text-shadow: 1px 1px 8px rgba(0,0,0,0.25);
+    }
+
+    .highlight {
+        background: linear-gradient(90deg, #e0b0ff, #fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .page-subtitle {
+        color: #e0d4f7;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+    }
+
+    .card-container {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 15px;
+        padding: 35px;
+    }
+
+    .form-label {
+        color: #f3e9ff;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px;
+        transition: background-color 0.3s ease;
+    }
+
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.25);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(224, 176, 255, 0.4);
+        }
+
+    .btn {
+        border-radius: 40px;
+        font-weight: 600;
+        padding: 12px 28px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    .btn-save {
+        background-color: #ffffff;
+        color: #6f42c1;
+        border: none;
+    }
+
+        .btn-save:hover {
+            background-color: #e0b0ff;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(224, 176, 255, 0.25);
+        }
+
+   
+    .btn-outline-light {
+        border: 2px solid rgba(255,255,255,0.7);
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+        .btn-outline-light:hover {
+            background-color: #ffffff;
+            color: #6f42c1;
+            text-decoration: none;
+        }
+
+    .text-danger {
+        font-size: 0.9rem;
+        color: #ffb3c6 !important;
+    }
+</style>

@@ -1,0 +1,140 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Cadastrar";
+}
+
+
+<div class="login-container">
+
+    <!-- LADO ESQUERDO -->
+    <div class="login-left">
+        <h1>Agenda Médica</h1>
+        <p>Crie sua conta e comece agora mesmo!</p>
+
+        <div class="login-image-placeholder">
+           <img src="~/css/img/clinica2.jpg" alt="Alternate Text" class="imagem2"/>
+        </div>
+    </div>
+
+    <!-- LADO DIREITO (FORMULÁRIO DENTRO DO CARD) -->
+    <div class="login-right">
+        <div class="login-card">
+
+            <h1 class="text-center mb-3">Cadastro</h1>
+
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <h2 class="text-muted text-center">Criar uma nova conta.</h2>
+                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    <label asp-for="Input.Email">Email</label>
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.Password">Senha</label>
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.ConfirmPassword">Confirmar senha</label>
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Cadastrar</button>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    .login-container {
+        display: flex;
+        height: 100vh;
+        background: linear-gradient(135deg, #6f42c1, #a66dd4);
+
+    .login-left {
+        flex: 1;
+        background: linear-gradient(135deg, #6f42c1, #a66dd4);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+    }
+
+        .login-left h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .login-left p {
+            font-size: 16px;
+            color: white;
+            margin-top: 10px;
+            text-align: center;
+            max-width: 350px;
+        }
+
+    .login-image-placeholder {
+        width: 80%;
+        height: 300px;
+        background-color: #d9e2ff;
+        border-radius: 10px;
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #1d4ed8;
+        font-weight: 600;
+    }
+
+    .login-right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+    }
+
+    .login-card {
+        background-color: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .btn-primary {
+        background-color: darkorchid !important;
+        border: none !important;
+    }
+
+    .h1{
+        color:white;
+    }
+
+        .btn-primary:hover {
+            background-color: #153ea8 !important;
+        }
+
+    .imagem2{
+        width: 250%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+</style>
